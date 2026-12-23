@@ -78,9 +78,11 @@ create trigger on_auth_user_created after insert on auth.users for each row exec
 create or replace function match_chunks(q text, k int default 6)
 returns table (id uuid, document_id uuid, title text, content text, rank real)
 language sql stable security invoker as $$
-  select c.id, c.document_id, d.title, c.content, ts_rank(c.tsv, websearch_to_tsquery('english', q)) as rank
-  from chunks c join documents d on d.id = c.document_id
-  where c.user_id = auth.uid() and c.tsv @@ websearch_to_tsquery('english', q)
+  -- OR the question's terms: a natural question rarely has every word in one passage.
+  with query as (select replace(plainto_tsquery('english', q)::text, '&', '|')::tsquery as tq)
+  select c.id, c.document_id, d.title, c.content, ts_rank(c.tsv, query.tq) as rank
+  from query, chunks c join documents d on d.id = c.document_id
+  where c.user_id = auth.uid() and c.tsv @@ query.tq
   order by rank desc limit k;
 $$;
 
