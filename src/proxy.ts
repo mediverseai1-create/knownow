@@ -3,11 +3,10 @@ import { createServerClient } from "@supabase/ssr";
 
 export async function proxy(req: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const p = req.nextUrl.pathname;
+  const go = (path: string, search = "") => { const u = req.nextUrl.clone(); u.pathname = path; u.search = search; return NextResponse.redirect(u); };
   let res = NextResponse.next({ request: req });
-  if (!url || !key) {
-    if (req.nextUrl.pathname.startsWith("/dashboard")) return NextResponse.redirect(new URL("/login?error=config", req.url));
-    return res;
-  }
+  if (!url || !key) return p.startsWith("/dashboard") ? go("/login", "?notice=unavailable") : res;
   const supabase = createServerClient(url, key, {
     cookies: {
       getAll: () => req.cookies.getAll(),
@@ -19,9 +18,11 @@ export async function proxy(req: NextRequest) {
     },
   });
   const { data } = await supabase.auth.getUser();
-  const p = req.nextUrl.pathname;
-  if (!data.user && p.startsWith("/dashboard")) return NextResponse.redirect(new URL("/login", req.url));
-  if (data.user && (p === "/login" || p === "/signup")) return NextResponse.redirect(new URL("/dashboard", req.url));
+  if (!data.user && p.startsWith("/dashboard")) return go("/login");
+  if (data.user && (p === "/login" || p === "/signup")) {
+    const plan = req.nextUrl.searchParams.get("plan");
+    return plan ? go("/checkout", `?plan=${encodeURIComponent(plan)}`) : go("/dashboard");
+  }
   return res;
 }
 export const config = { matcher: ["/dashboard/:path*", "/login", "/signup"] };

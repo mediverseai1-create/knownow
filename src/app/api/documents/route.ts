@@ -15,10 +15,10 @@ export async function POST(req: Request) {
   if ((count ?? 0) >= planById(prof?.plan ?? "free").docs)
     return NextResponse.json({ error: "Document limit for your plan reached. Upgrade on the Billing page." }, { status: 403 });
   const { data: doc, error } = await sb.from("documents").insert({ user_id: user.id, title: title.trim().slice(0, 200), char_count: content.length }).select().single();
-  if (error || !doc) return NextResponse.json({ error: error?.message ?? "Save failed." }, { status: 500 });
+  if (error || !doc) return NextResponse.json({ error: "We could not save that. Please try again." }, { status: 500 });
   const rows = chunkText(content).map((c) => ({ user_id: user.id, document_id: doc.id, content: c }));
   const { error: e2 } = await sb.from("chunks").insert(rows);
-  if (e2) { await sb.from("documents").delete().eq("id", doc.id); return NextResponse.json({ error: e2.message }, { status: 500 }); }
+  if (e2) { await sb.from("documents").delete().eq("id", doc.id); return NextResponse.json({ error: "We could not save that. Please try again." }, { status: 500 }); }
   return NextResponse.json({ ok: true, id: doc.id, chunks: rows.length });
 }
 

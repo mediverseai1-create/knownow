@@ -18,11 +18,11 @@ export default function DocManager({ docs }: { docs: D[] }) {
   async function del(id: string) { await fetch(`/api/documents?id=${id}`, { method: "DELETE" }); r.refresh(); }
   return (<>
     <form onSubmit={save} className="card mt-6 space-y-3">
-      <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title (e.g. Security overview)" className="input" required />
+      <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title, for example: Security overview" className="input" required />
       <textarea value={text} onChange={(e) => setText(e.target.value)} rows={8} placeholder="Paste text, or choose a file below" className="input" required />
       <input type="file" accept=".txt,.md,.csv" onChange={file} className="text-sm" />
       {err && <p className="text-sm text-red-600">{err}</p>}
-      <button disabled={busy} className="btn btn-dark">{busy ? "Saving…" : "Add document"}</button>
+      <button disabled={busy} className="btn btn-dark">{busy ? "Saving" : "Add document"}</button>
     </form>
     <div className="card mt-6 divide-y p-0">{docs.map((d) => <div key={d.id} className="flex items-center justify-between p-4"><div><b>{d.title}</b><p className="text-xs text-gray-400">{d.char_count.toLocaleString()} chars · {new Date(d.created_at).toLocaleDateString()}</p></div><button onClick={() => del(d.id)} className="text-sm text-red-600 underline">Delete</button></div>)}{!docs.length && <p className="p-4 text-gray-500">No documents yet.</p>}</div>
   </>);

@@ -10,5 +10,5 @@ export default function QnForm() {
     const j = await res.json(); setBusy(false);
     if (!res.ok) return setErr(j.error); r.push(`/dashboard/questionnaires/${j.id}`);
   }
-  return (<form onSubmit={go} className="card mt-6 space-y-3"><input value={title} onChange={(e) => setTitle(e.target.value)} required placeholder="Questionnaire name" className="input" /><textarea value={t} onChange={(e) => setT(e.target.value)} required rows={7} placeholder={"Do you encrypt data at rest?\nIs SSO supported?"} className="input" />{err && <p className="text-sm text-red-600">{err}</p>}<button disabled={busy} className="btn btn-dark">{busy ? "Drafting answers… this can take a while" : "Draft answers"}</button></form>);
+  return (<form onSubmit={go} className="card mt-6 space-y-3"><input value={title} onChange={(e) => setTitle(e.target.value)} required placeholder="Questionnaire name" className="input" /><textarea value={t} onChange={(e) => setT(e.target.value)} required rows={7} placeholder={"Do you encrypt data at rest?\nIs SSO supported?"} className="input" />{err && <p className="text-sm text-red-600">{err}</p>}<button disabled={busy} className="btn btn-dark">{busy ? "AI is drafting. This can take a few minutes." : "Draft answers"}</button></form>);
 }

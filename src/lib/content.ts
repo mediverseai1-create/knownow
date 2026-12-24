@@ -1,81 +1,52 @@
 export const NAV = [
-  { label: "Product", items: [
-    { href: "/product/answer-engine", title: "Answer Engine", desc: "Instant, sourced replies to any buyer question" },
-    { href: "/product/questionnaire-autopilot", title: "Questionnaire Autopilot", desc: "Finish RFPs and security reviews in minutes" },
-    { href: "/product/chat-assistant", title: "Chat Assistant", desc: "Answers inside Slack and Teams threads" },
-    { href: "/product/knowledge-sync", title: "Knowledge Sync", desc: "One searchable home for your company facts" },
-    { href: "/product/integrations", title: "Integrations", desc: "Connect the tools your team already uses" } ] },
+  { label: "Platform", items: [
+    { href: "/product/answer-engine", title: "Answer Engine", desc: "AI that analyzes your documents and cites its evidence" },
+    { href: "/product/questionnaire-automation", title: "Questionnaire Automation", desc: "AI drafts for RFPs, DDQs and security reviews" },
+    { href: "/product/knowledge-base", title: "Knowledge Base", desc: "The governed source behind every answer" } ] },
   { label: "Resources", items: [
-    { href: "/resources/blog", title: "Blog", desc: "Playbooks for modern revenue teams" },
-    { href: "/resources/guides", title: "Guides", desc: "Step-by-step setup walkthroughs" },
-    { href: "/resources/help-center", title: "Help Center", desc: "Answers about using KnowNow" },
-    { href: "/resources/security", title: "Security", desc: "How we protect your data" } ] },
-  { label: "Company", items: [
-    { href: "/company/about", title: "About", desc: "Why we are building KnowNow" },
-    { href: "/company/contact", title: "Contact", desc: "Talk to a human" },
-    { href: "/company/careers", title: "Careers", desc: "Help us shorten every deal cycle" } ] },
-  { label: "Cool Stuff", items: [
-    { href: "/cool-stuff", title: "Meet Nova", desc: "Our caped little mascot" },
-    { href: "/cool-stuff#changelog", title: "Changelog", desc: "What shipped recently" } ] },
+    { href: "/resources/guides", title: "Guides", desc: "Deploy KnowNow across your team" },
+    { href: "/resources/help-center", title: "Help Center", desc: "Answers on usage, limits and billing" },
+    { href: "/resources/security", title: "Security", desc: "How company data is protected" } ] },
 ];
 
 export type PageDef = { eyebrow: string; title: string; lead: string; blocks: { h: string; p: string; points?: string[] }[] };
 
 export const PAGES: Record<string, PageDef> = {
-  "product/answer-engine": { eyebrow: "Product", title: "Ask anything. Get a sourced answer.", lead: "KnowNow reads your own documents and replies to buyer and teammate questions in seconds, with the passage it relied on shown right beside the reply.",
+  "product/answer-engine": { eyebrow: "Platform", title: "AI that answers with evidence.", lead: "KnowNow analyzes your company documents, decides which passages support a response, and writes a cited answer in seconds.",
     blocks: [
-      { h: "Grounded in your material", p: "Every response is assembled only from the files you have added. When the knowledge base has no answer, KnowNow says so instead of guessing.", points: ["Citations on every reply", "Honest 'not found' responses", "Confidence indicator per answer"] },
-      { h: "Built for speed", p: "Retrieval ranks the most relevant passages first, so reps get what they need while the call is still happening.", points: ["Full-text ranked retrieval", "Per-account isolation", "Saved answer history"] },
-      { h: "Reviewable by design", p: "Past answers are stored and searchable, so a subject-matter expert can spot-check what went out and correct the source.", points: ["History of every question", "CSV export", "Source passages stored with each answer"] } ] },
-  "product/questionnaire-autopilot": { eyebrow: "Product", title: "Questionnaires that finish themselves.", lead: "Paste a list of RFP, DDQ or security-review questions and receive drafted, cited answers for all of them, ready to review and export.",
+      { h: "Analyzes your knowledge", p: "The AI reads your policies, product notes and past proposals and isolates the passages that bear on each question.", points: ["Passage-level analysis", "Acronym and synonym handling", "Scoped to your account"] },
+      { h: "Decides what it can support", p: "When your documents do not contain the answer, KnowNow states that plainly. Unsupported claims never reach a buyer by default.", points: ["Evidence-based answers", "Clear gap reporting", "Numbered citations"] },
+      { h: "Keeps reviewers in control", p: "Answers are saved with their sources, so subject-matter experts can verify what went out and strengthen the underlying document.", points: ["Searchable history", "CSV export", "Stored source passages"] } ] },
+  "product/questionnaire-automation": { eyebrow: "Platform", title: "Automate the questionnaire queue.", lead: "Submit up to 100 RFP, DDQ or security review questions. AI drafts a cited response to each one, ready for expert review.",
     blocks: [
-      { h: "Bulk drafting", p: "Submit up to 100 questions at once. Each is answered independently against your knowledge base.", points: ["Paste or upload questions", "One-click draft", "Sources shown per line"] },
-      { h: "Review and export", p: "Open any completed questionnaire, read the drafted answers with their sources, and download the whole thing as CSV.", points: ["Per-question sources", "CSV download", "Re-open anytime"] },
-      { h: "Where it saves time", p: "Teams stop hunting through old submissions and shared drives. The first draft already exists when the review begins.", points: ["Security reviews", "RFPs and RFIs", "Due-diligence requests"] } ] },
-  "product/chat-assistant": { eyebrow: "Product", title: "Answers where conversations happen.", lead: "Bring the same knowledge base into the workspace chat your team uses so questions get settled in-thread.",
+      { h: "Automates the first draft", p: "Every question is analyzed independently against your Knowledge Base, so your experts start from a draft and spend their time on judgment.", points: ["Up to 100 questions per run", "Citations on supported answers", "Gaps flagged clearly"] },
+      { h: "Accelerates review", p: "Open a completed questionnaire, check each answer against its sources and export the set as CSV for the buyer's format.", points: ["Per-question sources", "CSV export", "Saved for reuse"] },
+      { h: "Protects deal velocity", p: "Procurement and security reviews stop waiting on one person who remembers where the last answer lives.", points: ["Security reviews", "RFPs and RFIs", "Due diligence requests"] } ] },
+  "product/knowledge-base": { eyebrow: "Platform", title: "One governed source for every answer.", lead: "Add policies, product notes and past proposals once. KnowNow structures them into passages the AI can analyze and cite.",
     blocks: [
-      { h: "Ask in the dashboard today", p: "The Ask workspace gives every user a conversational surface over their documents, with history.", points: ["Instant replies", "Source passages", "Usage meter"] },
-      { h: "Team chat connectors", p: "Slack and Teams connectors are on the roadmap. Until they ship, the dashboard and exports cover the same workflows.", points: ["Roadmap item", "Same knowledge base", "Same citations"] } ] },
-  "product/knowledge-sync": { eyebrow: "Product", title: "One home for what your company knows.", lead: "Add policies, product notes, past proposals and FAQs once. KnowNow splits them into searchable passages automatically.",
+      { h: "Ingest in minutes", p: "Upload text, Markdown or CSV files, or paste content directly. Documents become available to the AI immediately.", points: ["TXT, MD and CSV files", "Direct text entry", "Remove sources at any time"] },
+      { h: "Isolated by design", p: "Database access rules separate each account's documents from every other account.", points: ["Row Level Security", "Per-account isolation", "Server-side AI credentials"] } ] },
+  "resources/guides": { eyebrow: "Resources", title: "Deploy KnowNow in an afternoon.", lead: "Three steps from account creation to a reviewed, cited questionnaire.",
     blocks: [
-      { h: "Add content your way", p: "Upload text, Markdown or CSV files, or paste content straight into the library.", points: ["TXT, MD, CSV uploads", "Paste text directly", "Delete anytime"] },
-      { h: "Private by default", p: "Row-level security keeps each account's library separate from every other account's.", points: ["Row Level Security", "Per-user isolation", "Server-side AI keys"] } ] },
-  "product/integrations": { eyebrow: "Product", title: "Fits the stack you already run.", lead: "KnowNow is built on open building blocks so it can sit alongside your CRM, docs and chat tools.",
+      { h: "1. Build the Knowledge Base", p: "Add your security overview, product documentation and strongest past responses.", points: ["Start with five to ten sources", "One topic per document"] },
+      { h: "2. Validate with Ask AI", p: "Ask a real buyer question and check the cited passage against what your experts would say." },
+      { h: "3. Automate a questionnaire", p: "Paste the question list, generate drafts, review the citations and export to CSV." } ] },
+  "resources/help-center": { eyebrow: "Resources", title: "Help Center", lead: "Direct answers on how the platform behaves.",
     blocks: [
-      { h: "Available now", p: "Supabase authentication and storage, Gemini-powered answers, and Stripe-powered billing.", points: ["Email sign-in", "Stripe checkout", "CSV import and export"] },
-      { h: "Coming next", p: "Direct connectors for cloud drives and team chat are planned. Tell us which matters most on the contact page.", points: ["Cloud drive sync", "Slack and Teams", "CRM sidebar"] } ] },
-  "resources/blog": { eyebrow: "Resources", title: "The KnowNow blog", lead: "Short, practical notes on answering buyers faster.",
+      { h: "Why did the AI report that it found nothing?", p: "Your documents do not cover the topic. Add or expand a source, then ask again." },
+      { h: "How are answers counted?", p: "Each question processed counts once against the monthly allowance, which resets every 30 days." },
+      { h: "How does an upgrade take effect?", p: "Choose a plan and pay through Stripe using your account email. The new limits apply once Stripe confirms the payment." } ] },
+  "resources/security": { eyebrow: "Resources", title: "Security built into the platform.", lead: "Company knowledge stays scoped to the account that added it.",
     blocks: [
-      { h: "Why the first draft matters most", p: "Most questionnaire time is spent starting, not editing. A cited first draft changes the shape of the whole review." },
-      { h: "Writing source documents an AI can use", p: "Short paragraphs with clear subjects retrieve better. Put one policy or fact per paragraph and name the product explicitly." },
-      { h: "Spot-checking answers without slowing down", p: "Sample a few answers per questionnaire, follow their citations, and fix the underlying source rather than the single reply." } ] },
-  "resources/guides": { eyebrow: "Resources", title: "Guides", lead: "Get productive in an afternoon.",
-    blocks: [
-      { h: "1. Build your library", p: "Open Documents, paste your security overview and product FAQ, and save them.", points: ["Aim for 5 to 10 strong sources", "One topic per document"] },
-      { h: "2. Ask your first question", p: "Go to Ask, type a real buyer question, and check the cited passage." },
-      { h: "3. Run a questionnaire", p: "Paste questions into Questionnaires, start the draft, review and export CSV." } ] },
-  "resources/help-center": { eyebrow: "Resources", title: "Help Center", lead: "Quick answers to common questions.",
-    blocks: [
-      { h: "Why did I get 'nothing found'?", p: "Your documents likely do not mention the topic. Add or expand a source and ask again." },
-      { h: "How are answers counted?", p: "Each question answered counts once against your monthly allowance, which resets every 30 days." },
-      { h: "How do I upgrade?", p: "Open Billing in the dashboard and choose a plan. Access activates after payment is confirmed by Stripe." } ] },
-  "resources/security": { eyebrow: "Resources", title: "Security at KnowNow", lead: "Your documents are yours.",
-    blocks: [
-      { h: "Isolation", p: "Every record is protected by Postgres Row Level Security tied to your account.", points: ["Per-user policies", "Server-validated writes"] },
-      { h: "Secrets", p: "AI and service keys live only on the server and are never sent to the browser." },
-      { h: "Payments", p: "Paid access is activated only after a signature-verified Stripe webhook." } ] },
-  "company/about": { eyebrow: "Company", title: "We exist to shorten the wait.", lead: "Buyers ask, sellers dig through folders, deals stall. KnowNow was started to make that digging unnecessary.",
-    blocks: [
-      { h: "What we believe", p: "The answer already exists somewhere in your company. Software should find it, show where it came from, and get out of the way." },
-      { h: "How we build", p: "We favour verifiable output over impressive demos: citations, honest gaps and deterministic usage limits." } ] },
-  "company/careers": { eyebrow: "Company", title: "Careers", lead: "We are a small team and not hiring for fixed roles right now.",
-    blocks: [{ h: "Say hello anyway", p: "If you love retrieval, sales tooling or crisp product design, send a note through the contact page." }] },
+      { h: "Data isolation", p: "Every customer record is protected by Postgres Row Level Security tied to the signed-in account.", points: ["Per-account policies", "Server-validated writes"] },
+      { h: "Credential handling", p: "AI and service credentials remain on the server and are never sent to the browser." },
+      { h: "Verified billing", p: "Paid limits activate only after a signature-verified payment notification from Stripe." } ] },
 };
 
 export const FAQ = [
-  ["Does KnowNow make things up?", "Answers are generated only from passages found in your library. If nothing relevant is found, you are told so."],
-  ["What files can I add?", "Plain text, Markdown and CSV files, or text pasted directly. PDF and cloud-drive connectors are planned."],
-  ["How is my data separated from others?", "Each row is guarded by Row Level Security so queries only ever return your own data."],
-  ["How does billing work?", "Choose a plan through a Stripe payment link. Your plan upgrades once Stripe confirms the payment to our server."],
-  ["Can I export answers?", "Yes. Completed questionnaires download as CSV."],
+  ["How does the AI decide what to answer?", "It analyzes the passages in your Knowledge Base and answers only when they support a response. Otherwise it reports the gap."],
+  ["Which content can we add?", "Plain text, Markdown and CSV files, or text entered directly."],
+  ["How is company data separated?", "Database access rules restrict every query to the account that owns the records."],
+  ["How does billing work?", "Paid plans are monthly subscriptions through Stripe. Limits upgrade once Stripe confirms the payment."],
+  ["Can we export answers?", "Yes. Questionnaires and answer history export as CSV."],
 ];

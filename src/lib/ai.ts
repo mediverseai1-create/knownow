@@ -16,14 +16,14 @@ export function chunkText(text: string, size = 900): string[] {
 
 export async function gemini(prompt: string): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error("AI is not configured (GEMINI_API_KEY missing).");
+  if (!key) { console.error("GEMINI_API_KEY is not set"); throw new Error("The AI service is temporarily unavailable. Please try again shortly."); }
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2 } }),
   });
-  if (!r.ok) throw new Error(`AI provider error (${r.status}).`);
+  if (!r.ok) throw new Error("The AI service is busy. Please try again shortly.");
   const j = await r.json();
   const t = j?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text).join("") ?? "";
   if (!t) throw new Error("AI returned an empty response.");

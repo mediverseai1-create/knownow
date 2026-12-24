@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   if (!qs.length || typeof title !== "string" || !title.trim()) return NextResponse.json({ error: "Provide a title and at least one question." }, { status: 400 });
   try { await consumeAnswers(user.id, qs.length); } catch (e) { return NextResponse.json({ error: (e as Error).message }, { status: 400 }); }
   const { data: qn, error } = await sb.from("questionnaires").insert({ user_id: user.id, title: title.trim().slice(0, 200) }).select().single();
-  if (error || !qn) return NextResponse.json({ error: error?.message ?? "Save failed." }, { status: 500 });
+  if (error || !qn) return NextResponse.json({ error: "We could not save that. Please try again." }, { status: 500 });
   for (let i = 0; i < qs.length; i++) {
     let answer = "", sources: unknown[] = [];
     try { const r = await answerQuestion(sb, qs[i]); answer = r.answer; sources = r.sources; }
